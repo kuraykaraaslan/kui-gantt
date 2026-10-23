@@ -37,7 +37,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "!dist/**/*.map"
   ],
   "sideEffects": [
     "**/*.css"
@@ -86,7 +87,7 @@
     "build": "pnpm build:js && pnpm build:types && pnpm build:css",
     "build:demo": "vite build --config vite.config.demo.ts",
     "preview:demo": "vite preview --config vite.config.demo.ts",
-    "prepublishOnly": "pnpm build",
+    "prepublishOnly": "pnpm build && node scripts/check-pack-contents.mjs",
     "typecheck": "tsc --noEmit",
     "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./styles.css"
   }
