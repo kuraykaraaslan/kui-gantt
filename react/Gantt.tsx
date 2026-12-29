@@ -30,6 +30,7 @@ function GanttInner({ mergedMessages, scale, criticalPath, baselines, workingDay
         showCriticalPathToggle={criticalPath !== undefined}
         exportFormats={exportFormats}
         onExport={handleExport}
+        locale={locale}
       />
       <GanttBody
         messages={mergedMessages}

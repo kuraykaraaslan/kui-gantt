@@ -14,9 +14,10 @@ type GanttToolbarProps = {
   showCriticalPathToggle?: boolean;
   exportFormats?: ExportFormat[];
   onExport?: (format: ExportFormat) => void;
+  locale?: string;
 };
 
-export function GanttToolbar({ messages, controlledScale, showCriticalPathToggle, exportFormats, onExport }: GanttToolbarProps) {
+export function GanttToolbar({ messages, controlledScale, showCriticalPathToggle, exportFormats, onExport, locale }: GanttToolbarProps) {
   const storeScale    = useGanttStore((s) => s.scale);
   const setScale      = useGanttStore((s) => s.setScale);
   const criticalPath  = useGanttStore((s) => s.criticalPath);
@@ -29,11 +30,11 @@ export function GanttToolbar({ messages, controlledScale, showCriticalPathToggle
         <FontAwesomeIcon icon={faCalendar} className="w-3.5 h-3.5 text-text-secondary" aria-hidden="true" />
         <h2 className="text-sm font-semibold">
           {messages.today}:{" "}
-          <span className="tabular-nums font-normal text-text-secondary">{new Date().toLocaleDateString()}</span>
+          <span className="tabular-nums font-normal text-text-secondary">{new Date().toLocaleDateString(locale)}</span>
         </h2>
       </div>
       <div className="flex items-center gap-2">
-        {exportFormats && exportFormats.length > 0 && onExport && <ExportMenu formats={exportFormats} onExport={onExport} />}
+        {exportFormats && exportFormats.length > 0 && onExport && <ExportMenu formats={exportFormats} onExport={onExport} messages={messages} />}
         {showCriticalPathToggle && (
           <button
             type="button" aria-pressed={criticalPath}
@@ -46,7 +47,7 @@ export function GanttToolbar({ messages, controlledScale, showCriticalPathToggle
             )}
           >
             <FontAwesomeIcon icon={faBolt} className="w-3 h-3" aria-hidden="true" />
-            Critical path
+            {messages.criticalPath}
           </button>
         )}
         <div role="tablist" aria-label="Timeline scale" className="inline-flex items-center rounded-md border border-border bg-surface-base p-0.5">

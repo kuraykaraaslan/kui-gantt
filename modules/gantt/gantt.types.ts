@@ -41,6 +41,11 @@ export type GanttMessages = {
   taskColumn: string;
   ownerColumn: string;
   progressColumn: string;
+  criticalPath: string;
+  export: string;
+  exportPng: string;
+  exportPdf: string;
+  exportCsv: string;
 };
 
 export type GanttTelemetry =
@@ -100,6 +105,11 @@ export const DEFAULT_MESSAGES: GanttMessages = {
   taskColumn: "Task",
   ownerColumn: "Owner",
   progressColumn: "%",
+  criticalPath: "Critical path",
+  export: "Export",
+  exportPng: "PNG image",
+  exportPdf: "PDF (Print…)",
+  exportCsv: "CSV",
 };
 
 export const PIXELS_PER_DAY: Record<TimeUnit, number> = {

@@ -44,7 +44,7 @@ export function GroupBar({ task, rangeStart, pixelsPerDay, rowIndex, isCritical,
       </svg>
       <span
         className={cn(
-          "absolute top-0 left-0 right-0 px-1 text-[10px] font-semibold leading-none truncate pointer-events-none",
+          "absolute top-[11px] left-0 right-0 px-4 text-[10px] font-semibold leading-none truncate pointer-events-none",
           isCritical ? "text-error" : "text-text-primary",
         )}
       >
