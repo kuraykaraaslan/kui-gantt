@@ -28,8 +28,12 @@ A standalone Gantt chart / project scheduler built on **React 18/19**, **Zustand
 
 ## Install
 
+The package is not on npm yet. Build it from the source and add the folder to your project:
+
 ```bash
-pnpm add @kuraykaraaslan/kui-gantt react react-dom zustand
+git clone https://github.com/kuraykaraaslan/kui-gantt.git
+cd kui-gantt && pnpm install && pnpm build
+cd ../your-app && pnpm add ../kui-gantt react react-dom zustand
 ```
 
 `react`, `react-dom` and `zustand` are **peerDependencies**. `react`/`react-dom` are marked optional so the vanilla core can be consumed without React.
